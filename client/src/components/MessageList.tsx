@@ -36,10 +36,10 @@ export function MessageList({ messages, busy, activeTools, onSuggestion }: Props
     );
   }
   return (
-    <div className="mx-auto max-w-3xl space-y-10">
+    <div className="mx-auto max-w-3xl space-y-10 print:max-w-none print:space-y-6">
       {messages.map((message) => message.role === 'user' ? (
-        <article key={message.id}
-          className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap rounded-card bg-accent px-5 py-3.5 leading-7 text-accent-text">
+        <article key={message.id} data-message-role="user"
+          className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap rounded-card bg-accent px-5 py-3.5 leading-7 text-accent-text print:border print:border-muted print:bg-transparent print:px-4 print:py-3 print:text-text print:break-words">
           {message.content}
         </article>
       ) : (
@@ -54,7 +54,7 @@ function AssistantMessage({ message, busy, activeTools }: { message: Message; bu
   const tools = pending ? activeTools : (message.toolsUsed ?? []).map((name) => ({ name, status: 'finished' as const }));
   const thinking = pending && busy && !message.content && !tools.some((tool) => tool.status === 'started');
   return (
-    <article>
+    <article data-message-role="assistant">
       {(tools.length > 0 || thinking) && (
         <div className="mb-4 flex flex-wrap gap-2">
           {tools.map((tool) => (
@@ -104,7 +104,7 @@ function CopyButton({ text }: { text: string }) {
     }
   }
   return (
-    <IconButton label={copied ? 'Copied' : 'Copy message'} onClick={() => void copy()} className="-ml-2.5 size-9">
+    <IconButton label={copied ? 'Copied' : 'Copy message'} onClick={() => void copy()} className="-ml-2.5 size-9 print:hidden">
       <Icon name={copied ? 'check' : 'copy'} className="size-[18px]" />
     </IconButton>
   );
@@ -130,7 +130,7 @@ function MarkdownCodeBlock({ children }: { children: ReactNode }) {
       <IconButton
         label={copied ? 'Copied' : 'Copy code'}
         onClick={() => void copy()}
-        className="absolute right-2 top-2 size-8"
+        className="absolute right-2 top-2 size-8 print:hidden"
       >
         <Icon name={copied ? 'check' : 'copy'} />
       </IconButton>
