@@ -307,8 +307,6 @@ export function ChatPage() {
 
   return (
     <div className="flex h-dvh min-h-120 bg-background print:block print:h-auto print:min-h-0">
-      <ChatSidebar chats={chats} chatId={chatId} userName={user?.name} open={sidebarOpen} collapsed={sidebarCollapsed}
-    <div className="flex h-dvh min-h-120 bg-background">
       <ChatSidebar chats={chats} status={chatsStatus} chatId={chatId} userName={user?.name} open={sidebarOpen} collapsed={sidebarCollapsed}
         onNewChat={newChat} onRenameChat={handleRenameChat} onSignOut={() => void logout()} onClose={() => setSidebarOpen(false)}
         onCollapse={collapseSidebar} />
