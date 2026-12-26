@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { Icon } from './Icon.tsx';
 import { IconButton } from './IconButton.tsx';
 import { ThemeToggle } from './ThemeToggle.tsx';
 import type { Message } from '../api/chats.ts';
 import { chatToMarkdown, chatTitleToFilename } from '../utils/chatMarkdown.ts';
+import { ApiError, exportUserData } from '../api/client.ts';
 
 type Props = {
   title: string;
@@ -14,6 +16,8 @@ type Props = {
 
 export function AppHeader({ title, sidebarCollapsed, onMenuClick, messages = [], busy = false }: Props) {
   const disabled = messages.length === 0 || busy;
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState('');
 
   function exportChat() {
     if (disabled) return;
@@ -34,6 +38,18 @@ export function AppHeader({ title, sidebarCollapsed, onMenuClick, messages = [],
     window.print();
   }
 
+  async function handleExportData() {
+    if (exporting) return;
+    setExportError('');
+    setExporting(true);
+    try {
+      await exportUserData();
+    } catch (error) {
+      setExportError(error instanceof ApiError ? error.message : 'Export failed. Check your connection.');
+    } finally {
+      setExporting(false);
+    }
+  }
   return (
     <header className="flex h-18 shrink-0 items-center gap-2 px-4 sm:px-6 lg:px-10 print:mb-6 print:h-auto print:border-b print:border-hover print:px-0 print:pb-4">
       <IconButton
@@ -55,6 +71,28 @@ export function AppHeader({ title, sidebarCollapsed, onMenuClick, messages = [],
         </IconButton>
         <ThemeToggle />
       </div>
+      <p className="min-w-0 flex-1 truncate px-2 text-[15px] font-medium">{title}</p>
+      {exportError && (
+        <p role="alert" className="text-xs text-danger">
+          {exportError}
+        </p>
+      )}
+      <button
+        type="button"
+        onClick={() => void handleExportData()}
+        disabled={exporting}
+        className="rounded-full bg-field px-3 py-1.5 text-xs font-medium text-text transition-colors hover:bg-hover disabled:opacity-60"
+      >
+        {exporting ? 'Exporting…' : 'Export my data'}
+      </button>
+      <IconButton
+        label="Export chat as Markdown"
+        onClick={exportChat}
+        disabled={messages.length === 0 || busy}
+      >
+        <Icon name="download" />
+      </IconButton>
+      <ThemeToggle />
     </header>
   );
 }
