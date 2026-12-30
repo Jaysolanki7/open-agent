@@ -1,6 +1,7 @@
 
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Message } from '../api/chats.ts';
 import { ThemeProvider } from '../theme/ThemeProvider.tsx';
@@ -19,14 +20,16 @@ describe('AppHeader export', () => {
 
     const { rerender } = render(
       <ThemeProvider>
-        <AppHeader
-          title="New chat"
-          sidebarCollapsed={false}
-          onMenuClick={vi.fn()}
-          messages={[]}
-          busy={false}
-        />
+      <AppHeader
+        title="New chat"
+        sidebarCollapsed={false}
+        onMenuClick={vi.fn()}
+        onSearchClick={vi.fn()}
+        messages={[]}
+        busy={false}
+      />
       </ThemeProvider>,
+      { wrapper: MemoryRouter },
     );
 
     expect(
@@ -39,13 +42,7 @@ describe('AppHeader export', () => {
 
     rerender(
       <ThemeProvider>
-        <AppHeader
-          title="New chat"
-          sidebarCollapsed={false}
-          onMenuClick={vi.fn()}
-          messages={messages}
-          busy
-        />
+        <AppHeader title="New chat" sidebarCollapsed={false} onMenuClick={vi.fn()} onSearchClick={vi.fn()} messages={messages} busy />
       </ThemeProvider>,
     );
 
@@ -96,13 +93,9 @@ describe('AppHeader export', () => {
 
     render(
       <ThemeProvider>
-        <AppHeader
-          title="Trip to Kyoto"
-          sidebarCollapsed={false}
-          onMenuClick={vi.fn()}
-          messages={messages}
-        />
+        <AppHeader title="Trip to Kyoto" sidebarCollapsed={false} onMenuClick={vi.fn()} onSearchClick={vi.fn()} messages={messages} />
       </ThemeProvider>,
+      { wrapper: MemoryRouter },
     );
 
     await userEvent.click(
@@ -138,7 +131,7 @@ describe('AppHeader print', () => {
 
     const { rerender } = render(
       <ThemeProvider>
-        <AppHeader
+        <AppHeader onSearchClick={vi.fn()}
           title="New chat"
           sidebarCollapsed={false}
           onMenuClick={vi.fn()}
@@ -146,6 +139,7 @@ describe('AppHeader print', () => {
           busy={false}
         />
       </ThemeProvider>,
+      { wrapper: MemoryRouter },
     );
 
     expect(
@@ -158,7 +152,7 @@ describe('AppHeader print', () => {
 
     rerender(
       <ThemeProvider>
-        <AppHeader
+        <AppHeader onSearchClick={vi.fn()}
           title="New chat"
           sidebarCollapsed={false}
           onMenuClick={vi.fn()}
@@ -189,13 +183,14 @@ describe('AppHeader print', () => {
 
     render(
       <ThemeProvider>
-        <AppHeader
+        <AppHeader onSearchClick={vi.fn()}
           title="Trip to Kyoto"
           sidebarCollapsed={false}
           onMenuClick={vi.fn()}
           messages={messages}
         />
       </ThemeProvider>,
+      { wrapper: MemoryRouter },
     );
 
     await userEvent.click(
@@ -253,8 +248,10 @@ describe('AppHeader account data export', () => {
           title="New chat"
           sidebarCollapsed={false}
           onMenuClick={vi.fn()}
+          onSearchClick={vi.fn()}
         />
       </ThemeProvider>,
+      { wrapper: MemoryRouter },
     );
 
     const exportPromise = userEvent.click(
@@ -325,8 +322,10 @@ describe('AppHeader account data export', () => {
           title="New chat"
           sidebarCollapsed={false}
           onMenuClick={vi.fn()}
+          onSearchClick={vi.fn()}
         />
       </ThemeProvider>,
+      { wrapper: MemoryRouter },
     );
 
     await userEvent.click(
