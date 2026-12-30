@@ -81,9 +81,7 @@ export function AppHeader({
         <IconButton label="Print chat" onClick={printChat} disabled={disabled}>
           <Icon name="printer" />
         </IconButton>
-        <ThemeToggle />
-      </div>
-      <p className="min-w-0 flex-1 truncate px-2 text-[15px] font-medium">{title}</p>
+
 
       <IconButton label="Search messages" onClick={onSearchClick}>
         <Icon name="search" />
@@ -101,14 +99,7 @@ export function AppHeader({
       >
         {exporting ? 'Exporting…' : 'Export my data'}
       </button>
-      <IconButton
-        label="Export chat as Markdown"
-        onClick={exportChat}
-        disabled={messages.length === 0 || busy}
-      >
-        <Icon name="download" />
-      </IconButton>
-            {onShortcutsClick && (
+      {onShortcutsClick && (
         <IconButton label="Keyboard shortcuts" onClick={onShortcutsClick}>
           <Icon name="keyboard" />
         </IconButton>
@@ -122,6 +113,7 @@ export function AppHeader({
       >
         <Icon name="user" />
       </Link>
+      </div>
     </header>
   );
 }
