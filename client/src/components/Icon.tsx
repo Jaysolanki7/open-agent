@@ -26,6 +26,7 @@ const paths = {
   printer: <><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><rect x="6" y="14" width="12" height="7" rx="1" /></>,
   refresh: <path d="M20 7v5h-5M4 17v-5h5m11-5a8 8 0 0 0-14.5 2M4 17a8 8 0 0 0 14.5-2" />,
   search: <><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.4-4.4" /></>,
+  sparkles: <><path d="m12 3.5 1.7 4.8 4.8 1.7-4.8 1.7L12 16.5l-1.7-4.8L5.5 10l4.8-1.7L12 3.5Z" /><path d="m18.5 15.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" /></>,
   square: <rect x="7" y="7" width="10" height="10" rx="2" />,
   sun: (
     <>
